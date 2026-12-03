@@ -1,0 +1,90 @@
+:root{--brown:#7a5a3c;--gold:#c99a4e;--paper:#fcf3e5;--pink:#e48aa8;--blue:#6f9fd2;--theme:var(--gold)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:grid;place-items:center;background:#f6ecdc;overflow:hidden;font-family:Quicksand,Arial,sans-serif;color:var(--brown);-webkit-tap-highlight-color:transparent}
+.card{position:relative;width:min(100vw,calc(100svh*2/3));aspect-ratio:2/3;background:url(../assets/images/fundo.jpg) center/100% 100%;container-type:inline-size;overflow:hidden;box-shadow:0 0 60px #7a5a3c33}
+.screen{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.screen.on{opacity:1;visibility:visible}
+/* cobre o centro da arte (textos e círculos) nas telas de abertura e resultado */
+.veil{position:absolute;left:18.5%;right:17.5%;top:13.5%;bottom:21.6%;background:var(--paper);
+  -webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 4%,#000 98%,#0000);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000) intersect,linear-gradient(#0000,#000 4%,#000 98%,#0000)}
+.content{position:absolute;left:19.5%;right:18.5%;top:14.5%;bottom:22.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.2cqw}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+.script{font-family:"Dancing Script",cursive}
+.eyebrow{font-size:max(10px,2.4cqw);letter-spacing:.5cqw;text-transform:uppercase;color:#9a7446}
+h1{font-size:7cqw;font-weight:500;line-height:1.05}
+.hint{font-size:max(12px,3cqw);animation:pulse 1.6s infinite}
+
+/* ---------- envelope ---------- */
+.envelope{position:relative;width:44cqw;height:30cqw;margin:5cqw 0 2cqw;cursor:pointer;perspective:120cqw;filter:drop-shadow(0 2cqw 2.5cqw #7a5a3c30);animation:wiggle 3s ease-in-out infinite;border:0;background:none;padding:0}
+.envelope:focus-visible{outline:2px dashed var(--gold);outline-offset:2cqw}
+.env-back,.env-front,.flap,.letter{position:absolute}
+.env-back{inset:0;background:#f1dfc2;border-radius:1.5cqw}
+.letter{left:6%;right:6%;top:8%;height:84%;background:#fffdf8;border-radius:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:4.6cqw;color:var(--brown);box-shadow:0 .5cqw 1.5cqw #7a5a3c22}
+.letter small{font-family:Quicksand,sans-serif;font-size:max(8.5px,2cqw);color:#b08a5a;letter-spacing:.3cqw}
+.env-front{inset:0;border-radius:1.5cqw;background:#f6e7cf;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.flap{left:0;right:0;top:0;height:58%;transform-origin:top;transition:transform .7s .35s cubic-bezier(.5,0,.3,1.3),z-index 0s .7s;z-index:3;
+  background:repeating-linear-gradient(0deg,#f2b8c655 0 1.6cqw,#0000 0 3.2cqw),repeating-linear-gradient(90deg,#f2b8c655 0 1.6cqw,#0000 0 3.2cqw),#fdf0f2;
+  clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:absolute;z-index:4;left:50%;top:48%;width:10cqw;height:10cqw;margin:-5cqw;border-radius:50%;display:grid;place-items:center;color:#fff8ea;font-size:4.6cqw;
+  background:radial-gradient(circle at 35% 30%,#e9c88c,#b88a44);box-shadow:inset 0 0 0 .6cqw #d8b06e,0 .5cqw 1cqw #7a5a3c40;transition:opacity .3s,transform .3s}
+/* abertura: selo estoura (0s) → aba abre (0.35s) → carta sobe (1s) → vem pra frente e cresce (1.8s) */
+#intro h1,#intro .eyebrow,.hint{transition:opacity .4s}
+#intro.opening h1,#intro.opening .eyebrow,#intro.opening .hint{opacity:0;animation:none}
+.letter{z-index:1}.env-front{z-index:2}
+.opened{animation:shake .35s}
+.opened .seal{opacity:0;transform:scale(1.8) rotate(25deg)}
+.opened .flap{transform:rotateX(180deg);z-index:0}
+.opened .letter{animation:letterOut 1.7s 1s cubic-bezier(.4,0,.2,1) forwards}
+.opened .env-back,.opened .env-front,.opened .flap{opacity:0;transition:transform .7s .35s cubic-bezier(.5,0,.3,1.3),opacity .5s 1.9s,z-index 0s .7s}
+.pop{position:absolute;left:50%;top:48%;font-size:3.4cqw;color:var(--c);font-style:normal;z-index:6;animation:pop .9s ease-out forwards}
+
+/* ---------- raspadinha ---------- */
+.cell{position:absolute;width:19.2%;aspect-ratio:1;margin:-9.6%;border-radius:50%;overflow:hidden;background:radial-gradient(#fffdf8,#f7ead6);box-shadow:inset 0 0 0 .3cqw #e6cfa6;transition:transform .4s,box-shadow .4s}
+.cell svg.icon{position:absolute;inset:18%;width:64%;height:64%}
+.cell canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
+.cell canvas.gone{opacity:0;pointer-events:none}
+.cell.win{animation:winpop .6s ease-out both;box-shadow:inset 0 0 0 .6cqw var(--theme),0 0 3cqw var(--theme)}
+.rules{position:absolute;left:21%;right:21%;top:28.8%;height:8.4%;display:grid;place-items:center;text-align:center;font-size:max(10.5px,2.75cqw);line-height:1.4;background:var(--paper);
+  -webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
+.rules b{color:#9a7446}
+/* coluna estreita entre a última fileira (termina em ~77,2%), a cabeça do urso (x até 35%, a partir de 78,4%)
+   e a alça da cesta (a partir de ~82,7%): duas linhas curtas centralizadas na grade (x = 50,5%) */
+.progress{position:absolute;left:50.5%;top:77.4%;width:28%;margin-left:-14%;text-align:center;white-space:pre-line;
+  font-size:max(10.5px,2.5cqw);line-height:1.15;font-weight:600;color:#8f6a3e;text-shadow:0 0 .6cqw var(--paper),0 0 .6cqw var(--paper);transition:opacity .4s}
+
+/* ---------- revelação ---------- */
+#reveal{--theme:var(--pink)}
+#reveal.menino{--theme:var(--blue)}
+.suspense{font-size:5.6cqw}
+.suspense i{display:inline-block;animation:dot 1s infinite}
+.suspense i:nth-child(2){animation-delay:.15s}.suspense i:nth-child(3){animation-delay:.3s}
+.result{display:none;flex-direction:column;align-items:center;gap:1.2cqw}
+#reveal.show .suspense{display:none}
+#reveal.show .result{display:flex}
+.big{font-size:13cqw;color:var(--theme);line-height:1;animation:boom .9s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 .6cqw 0 #fff}
+.icons{display:flex;align-items:flex-end;gap:2.5cqw;color:var(--theme)}
+.icons svg{width:10cqw;height:10cqw;animation:bob 2.4s ease-in-out infinite}
+.icons svg:nth-child(2){width:12.5cqw;height:12.5cqw;animation-delay:.3s}
+.icons svg:nth-child(3){animation-delay:.6s}
+.name{font-size:7.4cqw;animation:rise .8s .5s both}
+.verse{max-width:60cqw;padding:1.2cqw 0;border-block:1px solid #e3cfae;animation:rise .8s .7s both}
+.verse p{font-size:max(13px,3.4cqw);font-style:italic;line-height:1.3}
+.verse cite{display:block;margin-top:.6cqw;font-size:max(9.5px,2.2cqw);font-style:normal;letter-spacing:.3cqw;text-transform:uppercase;color:#9a7446}
+.msg{font-size:max(11.5px,2.7cqw);line-height:1.4;max-width:62cqw;animation:rise .8s .9s both}
+.again{margin-top:1cqw;border:0;border-radius:99px;padding:1.6cqw 4cqw;font:600 max(12px,2.6cqw) Quicksand,sans-serif;color:#fff;background:var(--theme);cursor:pointer;animation:rise .8s 1.2s both}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti{position:absolute;top:-5%;font-size:3cqw;animation:fall var(--t) linear var(--d) forwards}
+.balloon{position:absolute;bottom:-25%;width:8cqw;height:10cqw;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 35% 30%,#fff9,#0000 35%),var(--c);animation:float var(--t) ease-in var(--d) forwards}
+.balloon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:9cqw;background:#7a5a3c55}
+.burst{position:absolute;left:50%;top:40%;width:10cqw;height:10cqw;margin:-5cqw;border-radius:50%;border:1cqw solid var(--theme);animation:burst 1s ease-out forwards}
+
+
+/* celulares bem estreitos (≤340px): letra mínima um pouco menor para o texto caber na área clara da arte */
+@container (max-width:340px){
+  .rules{font-size:9.5px}
+  .verse p{font-size:12px}
+  .msg{font-size:10.5px}
+  .eyebrow{font-size:9px}
+}

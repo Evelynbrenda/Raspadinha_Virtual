@@ -1,0 +1,14 @@
+@keyframes pulse{50%{opacity:.45}}
+@keyframes wiggle{0%,80%,100%{transform:none}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
+@keyframes winpop{40%{transform:scale(1.12)}}
+@keyframes dot{50%{transform:translateY(-1.5cqw)}}
+@keyframes boom{from{transform:scale(0) rotate(-12deg);opacity:0}}
+@keyframes rise{from{transform:translateY(3cqw);opacity:0}}
+@keyframes bob{50%{translate:0 -1.5cqw}}
+@keyframes fall{to{transform:translate(var(--x),165cqw) rotate(var(--r))}}
+@keyframes shake{25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+@keyframes letterOut{45%{transform:translateY(-62%)}55%{transform:translateY(-62%);z-index:5}85%{opacity:1}100%{transform:translateY(-10%) scale(3.2);opacity:0;z-index:5}}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2);opacity:0}}
+@keyframes float{to{transform:translate(var(--x),-180cqw) rotate(var(--r))}}
+@keyframes burst{to{transform:scale(9);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
