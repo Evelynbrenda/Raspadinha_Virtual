@@ -94,7 +94,7 @@ function uncover(c, i) {
   revealed.add(i);
   if (pending === i) pending = null;
   const left = 9 - revealed.size;
-  $("progress").textContent = left === 1 ? "Só falta\num círculo! 💛" : `Faltam ${left}\ncírculos ✨`;
+  $("progress").textContent = left === 1 ? "Só falta\num círculo!" : `Faltam ${left}\ncírculos`;
   const line = LINES.find(l => l.every(j => revealed.has(j) && board[j] === sex));
   if (line) win(line);
 }
@@ -104,7 +104,7 @@ function win(line) {
   document.querySelectorAll("canvas").forEach(c => c.classList.add("gone")); // mostra o resto
   $("card").style.setProperty("--theme", COLOR[sex]);
   line.forEach(j => $("board").children[j].classList.add("win"));
-  $("progress").textContent = "Três roupinhas\niguais! 🎉";
+  $("progress").textContent = "Três roupinhas\niguais!";
   setTimeout(startReveal, 700);
 }
 
