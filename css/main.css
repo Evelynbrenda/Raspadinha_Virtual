@@ -57,7 +57,9 @@ h1{font-size:7cqw;font-weight:500;line-height:1.05}
 /* ---------- revelação ---------- */
 #reveal{--theme:var(--pink)}
 #reveal.menino{--theme:var(--blue)}
-.suspense{font-size:5.6cqw}
+.suspense{display:flex;flex-direction:column;align-items:center;gap:2cqw;text-align:center;font-size:5.6cqw;line-height:1.2}
+.drum{display:inline-block;font-size:7cqw;color:#8f6a3e;animation:shake .18s linear infinite}
+.tease{animation:rise .6s .5s both}
 .suspense i{display:inline-block;animation:dot 1s infinite}
 .suspense i:nth-child(2){animation-delay:.15s}.suspense i:nth-child(3){animation-delay:.3s}
 .result{display:none;flex-direction:column;align-items:center;gap:1.2cqw}
